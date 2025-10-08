@@ -1,5 +1,3 @@
-# XML Profiles
-
 Invio ships with a built‑in XML export profile registry.
 
 Profiles (built‑in):

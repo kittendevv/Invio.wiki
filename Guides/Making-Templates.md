@@ -1,5 +1,3 @@
-# Making Templates
-
 You can install custom HTML templates from a manifest URL, or create one locally while developing.
 
 ## Concepts

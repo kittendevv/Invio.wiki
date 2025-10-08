@@ -1,5 +1,3 @@
-# Quick Start
-
 This gets Invio running locally (or on a server) fast using Docker Compose.
 
 ## Prereqs

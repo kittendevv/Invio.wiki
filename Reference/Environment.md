@@ -1,5 +1,3 @@
-# Environment
-
 Backend
 - `ADMIN_USER` / `ADMIN_PASS` — Basic Auth credentials
 - `JWT_SECRET` — token signing secret used by the UI

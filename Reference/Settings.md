@@ -1,5 +1,3 @@
-# Settings
-
 Settings are persisted in the database and surfaced as a flat key/value map via the API. The admin UI writes to these keys.
 
 Company

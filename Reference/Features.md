@@ -1,5 +1,3 @@
-# Features
-
 A concise list of what Invio does today.
 
 Invoices

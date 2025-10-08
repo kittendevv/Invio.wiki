@@ -1,5 +1,3 @@
-# Deployment
-
 Production-oriented notes for running Invio reliably.
 
 ## Images and services

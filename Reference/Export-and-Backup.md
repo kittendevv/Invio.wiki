@@ -1,5 +1,3 @@
-# Export & Backup
-
 The backend can produce a tar.gz archive containing:
 
 - The SQLite database (if included)
