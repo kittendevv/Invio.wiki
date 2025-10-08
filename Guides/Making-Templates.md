@@ -83,28 +83,3 @@ Blocks (conditionals/loops):
 ```
 
 Defaults: You can use `{{var || 'Default'}}` to fall back when a value is empty.
-
-## Local development
-
-- Put your working HTML somewhere accessible to the backend (e.g., bind mount).
-- Use the dev endpoint to load from a file:
-
-```bash
-curl -u $ADMIN_USER:$ADMIN_PASS \
-  -H "Content-Type: application/json" \
-  -X POST "$BACKEND_URL/api/v1/templates/load-from-file" \
-  -d '{"filePath":"/app/data/dev/my-template.html","name":"My Dev","isDefault":false}'
-```
-
-Then set it as default in Settings → Branding.
-
-## Preview with sample data
-
-```bash
-curl -u $ADMIN_USER:$ADMIN_PASS \
-  -H "Content-Type: application/json" \
-  -X POST "$BACKEND_URL/api/v1/templates/<templateId>/preview" \
-  -d '{"highlightColor":"#2563eb"}' > preview.html
-```
-
-Open `preview.html` in a browser.

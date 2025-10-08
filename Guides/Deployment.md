@@ -33,7 +33,7 @@ With the included `docker-compose.yml`, the backend uses the named volume `invio
 - SQLite database file (`invio.db`)
 - Installed template assets under `/app/data/templates/<id>/<version>/...`
 
-Back up the volume for safety. See Reference → Export & Backup for a full export endpoint that bundles DB, JSON dump, and template assets.
+Back up the volume for safety. See [Reference → Export & Backup](https://github.com/kittendevv/Invio/wiki/Export-and-Backup) for a full export endpoint that bundles DB, JSON dump, and template assets.
 
 ## Reverse proxy
 

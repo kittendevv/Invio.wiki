@@ -12,15 +12,6 @@ Self‑hosted invoicing without the bloat. Fast, transparent, and fully yours.
 
 Use the sidebar to jump into Guides or the full Reference.
 
-## What is Invio?
-
-Invio is a minimal invoicing tool you can self‑host. Create an invoice, share a secure public link, download a good‑looking PDF, export standards‑compliant XML (UBL 2.1, Factur‑X/ZUGFeRD 2.2), and move on with your work.
-
-- Backend: Deno + Hono + SQLite
-- Frontend: Deno Fresh (SSR + islands)
-- Templates: Built‑in professional layouts + installable HTML templates via manifest
-- PDF: HTML→PDF via headless Chrome (Puppeteer) with a robust pdf‑lib fallback
-
 ## Start here
 
 - Guides/Quick Start: container‑based setup in a few minutes

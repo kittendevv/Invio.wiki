@@ -10,7 +10,7 @@ Invoices
 
 Rendering & Export
 - HTML and PDF generation share the same templates
-- PDF via browser‑grade rendering (Puppeteer/Chromium) with pdf‑lib fallback
+- PDF via browser‑grade rendering (Puppeteer/Chromium)
 - XML exports: UBL 2.1 (PEPPOL BIS Billing 3.0) and Factur‑X/ZUGFeRD 2.2
 - Optional embed XML inside the generated PDF as an attachment
 
@@ -35,10 +35,10 @@ Settings
 Demo Mode
 - Writable sandbox that auto‑resets from a pristine DB on a schedule
 
-API + Auth
+API (Hono) + Auth
 - Admin API behind Basic Auth
 - Public routes for shared invoices and XML profiles
-- Login endpoint issues a JWT for the frontend’s secure cookie
+- Login endpoint issues a JWT (currently not used but present for future compatibality)
 
 Admin UI (Fresh)
 - Invoices list with filter/search, view, edit, publish, duplicate, download

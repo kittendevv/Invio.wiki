@@ -75,7 +75,7 @@ Totals are computed server‑side. Per‑line taxes are supported by providing `
 - GET `/public/invoices/:share_token` → JSON invoice
 - GET `/public/invoices/:share_token/html` → HTML view
 - GET `/public/invoices/:share_token/pdf` → PDF download
-- GET `/public/invoices/:share_token/ubl.xml` → UBL XML
-- GET `/public/invoices/:share_token/xml?profile=ubl21|facturx22` → XML via profile registry
+- GET `/public/invoices/:share_token/ubl.xml` → UBL XML (legacy)
+- GET `/public/invoices/:share_token/xml` → Default XML export via profile registry
 - GET `/public/xml-profiles` → list XML profiles
 - GET `/demo-mode` → `{ demoMode: boolean }`
