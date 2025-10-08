@@ -1,46 +1,106 @@
-This gets Invio running locally (or on a server) fast using Docker Compose.
+Spin up Invio fast with Docker Compose — no need to clone the repo or build anything locally.
 
 ## Prereqs
 
-- Docker and docker-compose
+- Docker and Docker Compose
 - A terminal on Linux/macOS/WSL
 
-## 1) Clone and prepare env
+## 1) Create a folder and add these two files
 
-```bash
-git clone https://github.com/kittendevv/Invio.git
-cd Invio
-cp .env.example .env  # if you have one; otherwise create .env as below
+Create an empty folder (e.g., `invio/`) on your server or workstation and add the following files.
+
+docker-compose.yml
+
+```yaml
+name: invio
+
+services:
+	backend:
+		image: ghcr.io/kittendevv/invio-backend:main
+		env_file:
+			- .env
+		environment:
+			ADMIN_USER: ${ADMIN_USER:-admin}
+			ADMIN_PASS: ${ADMIN_PASS:-supersecret}
+			JWT_SECRET: ${JWT_SECRET:-change-me-in-prod}
+			DATABASE_PATH: ${DATABASE_PATH:-/app/data/invio.db}
+		volumes:
+			- invio_data:/app/data
+		ports:
+			- "${BACKEND_PORT:-3000}:3000"
+		restart: unless-stopped
+
+	frontend:
+		image: ghcr.io/kittendevv/invio-frontend:main
+		env_file:
+			- .env
+		environment:
+			PORT: ${FRONTEND_PORT_INTERNAL:-8000}
+			BACKEND_URL: ${BACKEND_URL:-http://backend:3000}
+		depends_on:
+			- backend
+		ports:
+			- "${FRONTEND_PORT:-8000}:${FRONTEND_PORT_INTERNAL:-8000}"
+		restart: unless-stopped
+
+volumes:
+	invio_data:
+		driver: local
 ```
 
-Create a minimal `.env` (adjust values):
+.env (you can copy/paste and adjust)
 
-```bash
-# Admin credentials for the admin UI and API Basic Auth
+```dotenv
+# ======================
+# Backend configuration
+# ======================
 ADMIN_USER=admin
 ADMIN_PASS=supersecret
-JWT_SECRET=change-me-in-prod
+JWT_SECRET=change-me-in-production
 
-# Backend persistence
+# SQLite database path (inside the backend container)
 DATABASE_PATH=/app/data/invio.db
 
-# Ports
+# Optional Demo Mode (allows writes, auto-resets from DEMO_DB_PATH)
+# DEMO_MODE=false
+# DEMO_DB_PATH=/app/data/invio-demo.db
+# DEMO_RESET_HOURS=0.5
+# DEMO_RESET_ON_START=true
+
+# ======================
+# Networking / Ports
+# ======================
 BACKEND_PORT=3000
 FRONTEND_PORT=8000
+
+# Frontend internal container port (matches app PORT)
+FRONTEND_PORT_INTERNAL=8000
+
+# ======================
+# Frontend -> Backend URL
+# ======================
+# Compose service name resolves on the network
 BACKEND_URL=http://backend:3000
 ```
 
-## 2) Start services
+Notes
+
+- The images are published, so you don’t need the source code to deploy.
+- Data persists in the named Docker volume `invio_data`.
+
+## 2) Start Invio
 
 ```bash
 docker compose up -d
 ```
 
+Once started:
+
 - Frontend: http://localhost:8000
 - Backend API: http://localhost:3000
-- Login with your ADMIN_USER/ADMIN_PASS
+- Login with the ADMIN_USER/ADMIN_PASS you set in `.env`
 
-## 3) First steps
+## 3) First steps in the app
 
 - Go to Settings → Company and fill in your details
 - Optionally set a logo URL or data URI in Settings → Branding
@@ -49,17 +109,15 @@ docker compose up -d
 - Publish the invoice to generate a share link
 - Open the public link or download PDF/XML
 
-## 4) Stop and update
+## 4) Update to the latest version
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-Data persists in the named volume `invio_data`.
-
 ## Troubleshooting
 
-- 403 at login: ensure the browser isn’t blocking Basic Auth. Use the UI login form; it stores a secure cookie.
-- PDFs look basic: the system falls back to pdf-lib if browser rendering fails. Ensure the container image is up-to-date; Puppeteer/Chromium is bundled.
-- Database path: the compose file mounts a persistent volume at `/app/data`.
+- 403 at login: use the UI login form; it handles Basic Auth and stores a secure cookie. Also confirm ADMIN_USER/ADMIN_PASS in `.env`.
+- PDFs look basic: the system falls back to a pure-PDF renderer if browser rendering fails. Ensure the images are current (`docker compose pull`).
+- Database path: the compose file mounts a persistent volume at `/app/data`; your DB lives there across restarts.

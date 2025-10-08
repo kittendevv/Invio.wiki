@@ -32,5 +32,6 @@ If you’re new, read Quick Start next. If you’re deploying, go to Deployment.
 
 ---
 
-Made with 💖 by @kittendevv and contributors — if you find this useful, please star the repo.
-Welcome to the Invio wiki!
+Made with 💖 by [@kittendevv](https://github.com/kittendevv) and contributors — if you find this useful, please star the repo.
+
+For information this Wiki was generated with ai assistance if anything is wrong please open an issue or pull request about it, thanks!
