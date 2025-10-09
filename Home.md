@@ -1,4 +1,3 @@
-Welcome to the Invio wiki!
 <p align="center">
 	<img src="https://raw.githubusercontent.com/kittendevv/Invio/refs/heads/main/assets/banner-default.png" alt="Invio" />
 </p>
