@@ -9,13 +9,15 @@ Spin up Invio fast with Docker Compose — no need to clone the repo or build an
 
 Create an empty folder (e.g., `invio/`) on your server or workstation and add the following files.
 
+You can also use the tag :main if you always want the latest version, however using the :latest tag will ensure you are running a stable version.
+
 docker-compose.yml
 
 ```yaml
 name: invio
 services:
   backend:
-    image: ghcr.io/kittendevv/invio-backend:main
+    image: ghcr.io/kittendevv/invio-backend:latest
     env_file:
       - .env
     environment:
@@ -29,7 +31,7 @@ services:
       - "${BACKEND_PORT:-3000}:3000"
     restart: unless-stopped
   frontend:
-    image: ghcr.io/kittendevv/invio-frontend:main
+    image: ghcr.io/kittendevv/invio-frontend:latest
     env_file:
       - .env
     environment:
