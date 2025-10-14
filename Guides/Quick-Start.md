@@ -9,7 +9,7 @@ Spin up Invio fast with Docker Compose — no need to clone the repo or build an
 
 Create an empty folder (e.g., `invio/`) on your server or workstation and add the following files.
 
-You can also use the tag :main if you always want the latest version, however using the :latest tag will ensure you are running a stable version.
+You can also use the tag `:main` if you always want the latest version, however using the `:latest` tag will ensure you are running a stable version.
 
 docker-compose.yml
 
