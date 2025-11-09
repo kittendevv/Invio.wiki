@@ -26,19 +26,28 @@ Customers
 Settings
 - Company details, currency, country code, tax ID, logo
 - Branding (default template, highlight color)
+- Internationalization (locale selection, number format, date format)
 - Payments (methods, bank account, terms, default notes)
 - Tax defaults (rate, prices include tax, rounding mode)
 - Advanced invoice numbering pattern and toggle
 - XML export defaults (profile, embed in PDF/HTML)
 - Export & backup tooling
 
+Internationalization (i18n)
+- Multi-language support for UI and invoice rendering
+- Separate frontend (admin UI) and backend (invoice PDF/HTML) translation catalogs
+- Currently supported: English (en), Dutch (nl)
+- Configurable number format (comma vs period decimal separator)
+- Configurable date format patterns
+- Easy to add new languages via JSON translation files (see Guides/Adding Translations)
+
 Demo Mode
 - Writable sandbox that auto‑resets from a pristine DB on a schedule
 
 API (Hono) + Auth
-- Admin API behind Basic Auth
+- Admin API secured with JWT bearer auth (tokens issued via `/api/v1/auth/login`)
 - Public routes for shared invoices and XML profiles
-- Login endpoint issues a JWT (currently not used but present for future compatibality)
+- HTTP responses include hardened security headers (CSP, COOP/CORP, nosniff, optional HSTS)
 
 Admin UI (Fresh)
 - Invoices list with filter/search, view, edit, publish, duplicate, download

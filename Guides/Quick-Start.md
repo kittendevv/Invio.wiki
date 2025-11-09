@@ -56,6 +56,7 @@ volumes:
 ADMIN_USER=admin
 ADMIN_PASS=supersecret
 JWT_SECRET=change-me-in-production
+SESSION_TTL_SECONDS=3600
 
 # SQLite database path (inside the backend container)
 DATABASE_PATH=/app/data/invio.db
@@ -80,6 +81,16 @@ FRONTEND_PORT_INTERNAL=8000
 # ======================
 # Compose service name resolves on the network
 BACKEND_URL=http://backend:3000
+
+# ======================
+# Security headers
+# ======================
+# Leave these defaults for production-strength headers. Override only for local debugging.
+SECURE_HEADERS_DISABLED=false
+FRONTEND_SECURE_HEADERS_DISABLED=false
+ENABLE_HSTS=false  # shared toggle for backend and frontend HSTS headers
+# CONTENT_SECURITY_POLICY=...
+# FRONTEND_CONTENT_SECURITY_POLICY=...
 ```
 
 Notes
@@ -97,7 +108,7 @@ Once started:
 
 - Frontend: http://localhost:8000
 - Backend API: http://localhost:3000
-- Login with the ADMIN_USER/ADMIN_PASS you set in `.env`
+- Login with the ADMIN_USER/ADMIN_PASS you set in `.env`; the UI exchanges them for a short-lived JWT and stores it in a secure cookie.
 
 ## 3) First steps in the app
 
@@ -117,6 +128,6 @@ docker compose up -d
 
 ## Troubleshooting
 
-- 403 at login: use the UI login form; it handles Basic Auth and stores a secure cookie. Also confirm ADMIN_USER/ADMIN_PASS in `.env`.
+- 401/403 at login: use the UI login form (or POST to `/api/v1/auth/login` with JSON credentials) so you receive a JWT. Also confirm ADMIN_USER/ADMIN_PASS in `.env` and that clocks are roughly in sync.
 - PDFs look basic: the system falls back to a pure-PDF renderer if browser rendering fails. Ensure the images are current (`docker compose pull`).
 - Database path: the compose file mounts a persistent volume at `/app/data`; your DB lives there across restarts.

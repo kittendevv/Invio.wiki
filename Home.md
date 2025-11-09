@@ -13,12 +13,13 @@ Use the sidebar to jump into Guides or the full Reference.
 
 ## Start here
 
-- Guides/Quick Start: container‑based setup in a few minutes
-- Guides/Deployment: env vars, persistence, updates, reverse proxy notes
-- Guides/Making Templates: how to build and install custom templates
-- Reference/Features: a complete feature overview with links to details
+- **Guides/Quick Start**: container‑based setup in a few minutes
+- **Guides/Deployment**: env vars, persistence, updates, reverse proxy notes
+- **Guides/Making Templates**: how to build and install custom templates
+- **Guides/Adding Translations**: contribute a new language to Invio
+- **Reference/Features**: a complete feature overview with links to details
 
-If you’re new, read Quick Start next. If you’re deploying, go to Deployment. If you want to customize the invoice look, check Making Templates.
+If you're new, read Quick Start next. If you're deploying, go to Deployment. If you want to customize the invoice look, check Making Templates. To add a new language, see Adding Translations.
 
 ---
 

@@ -3,6 +3,7 @@
   - [Quick Start](Quick-Start)
   - [Deployment](Deployment)
   - [Making Templates](Making-Templates)
+  - [Adding Translations](Adding-Translations)
 - Reference
   - [Features](Features)
   - [API](API)

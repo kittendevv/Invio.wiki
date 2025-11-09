@@ -9,6 +9,14 @@ Branding
 - `templateId` — `professional-modern` | `minimalist-clean` | <your-installed-id>
 - `highlight` — hex color (e.g. `#6B4EFF`)
 
+Appearance / Internationalization
+- `locale` — language code for UI and invoice rendering (e.g. `en`, `nl`)
+  - Affects both admin interface text and invoice PDF/HTML labels
+  - Falls back to `en` if unsupported locale is specified
+- `numberFormat` — `comma` (1.234,56) or `period` (1,234.56) for currency display
+- `dateFormat` — pattern string (e.g. `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY`)
+  - Uses common date tokens: `YYYY` (year), `MM` (month), `DD` (day)
+
 Payments
 - `paymentMethods`, `bankAccount`, `paymentTerms`, `defaultNotes`
 

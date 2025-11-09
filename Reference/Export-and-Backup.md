@@ -10,7 +10,9 @@ Endpoint
 GET /api/v1/export/full?includeDb=true&includeJson=true&includeAssets=true
 ```
 
-Authentication: Basic Auth (admin).
+Authentication: Requires `Authorization: Bearer <token>` header (obtain token from `/api/v1/auth/login`).
+
+Frontend: The admin UI provides an export form in Settings that handles authentication automatically.
 
 Notes
 - The archive is generated in a temporary directory and cleaned up after download.

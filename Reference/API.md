@@ -1,18 +1,21 @@
 Base path: `/api/v1`
 
 Auth
-- Admin routes use HTTP Basic Auth with `ADMIN_USER`/`ADMIN_PASS`.
+- Admin routes require an `Authorization: Bearer <token>` header. Obtain the token by
+  POSTing credentials to `/auth/login`.
 - Public routes require only the share token in the URL.
 
 ## Auth
-- POST `/auth/login` (Basic Auth) → `{ token }` (JWT for the UI)
+- POST `/auth/login` — body `{ "username": "...", "password": "..." }` → `{ token, expiresIn }
+  - The `token` is a short-lived JWT signed with `JWT_SECRET`.
+  - The frontend stores the token in a secure, HTTP-only cookie; API clients must send the token back using the `Authorization: Bearer` header.
 
 ## Settings
 - GET `/settings` → map of settings
 - PUT `/settings` → replace/normalize settings
 - PATCH `/settings` → partial update
 
-Keys you’ll commonly set: `companyName`, `companyAddress`, `companyEmail`, `companyPhone`, `companyTaxId`, `currency`, `logo`, `templateId`, `highlight`, `paymentMethods`, `bankAccount`, `paymentTerms`, `defaultNotes`, `defaultTaxRate`, `defaultPricesIncludeTax`, `defaultRoundingMode`, `invoiceNumberPattern`, `invoiceNumberingEnabled`, `xmlProfileId`, `embedXmlInPdf`, `embedXmlInHtml`.
+Keys you'll commonly set: `companyName`, `companyAddress`, `companyEmail`, `companyPhone`, `companyTaxId`, `companyCountryCode`, `currency`, `logo`, `templateId`, `highlight`, `locale`, `numberFormat`, `dateFormat`, `paymentMethods`, `bankAccount`, `paymentTerms`, `defaultNotes`, `defaultTaxRate`, `defaultPricesIncludeTax`, `defaultRoundingMode`, `invoiceNumberPattern`, `invoiceNumberingEnabled`, `xmlProfileId`, `embedXmlInPdf`, `embedXmlInHtml`.
 
 ## Invoices (admin)
 - GET `/invoices` → list

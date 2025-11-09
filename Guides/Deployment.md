@@ -13,18 +13,21 @@ They communicate via `BACKEND_URL` (default `http://backend:3000`).
 
 Backend (required unless defaults are acceptable):
 
-- `ADMIN_USER` / `ADMIN_PASS` — Basic Auth for admin routes
-- `JWT_SECRET` — used for UI session token
+- `ADMIN_USER` / `ADMIN_PASS` — bootstrap credentials validated during login
+- `JWT_SECRET` — HMAC secret for admin JWT sessions
+- `SESSION_TTL_SECONDS` — lifetime of issued JWTs (min 300, max 12h)
 - `DATABASE_PATH` — SQLite file path inside the container (default `/app/data/invio.db`)
 - `BACKEND_PORT` or `PORT` — container listen port (compose maps host port `BACKEND_PORT`)
-- `DEMO_MODE` — when `true`, DB is writable but periodically reset (see below)
-- `DEMO_DB_PATH`, `DEMO_RESET_HOURS`, `DEMO_RESET_ON_START` — demo reset controls
 - `BASE_URL` — used to form share URLs in publish responses
+- Security headers: `SECURE_HEADERS_DISABLED`, `ENABLE_HSTS`, `CONTENT_SECURITY_POLICY`
+- Demo mode controls: `DEMO_MODE`, `DEMO_DB_PATH`, `DEMO_RESET_HOURS`, `DEMO_RESET_ON_START`
 
 Frontend:
 
 - `PORT` — listen port (compose maps via `FRONTEND_PORT`)
 - `BACKEND_URL` — the backend base URL the frontend talks to
+- Auth/session tuning: `SESSION_TTL_SECONDS`, `COOKIE_SECURE`
+- Security headers: `FRONTEND_SECURE_HEADERS_DISABLED`, `ENABLE_HSTS`, `FRONTEND_CONTENT_SECURITY_POLICY`
 
 ## Persistence
 

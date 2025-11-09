@@ -68,6 +68,13 @@ Payment/Notes
 
 Extras
 - `brandLogoLeft` is always true in current renderer
+- `highlightColor` and `highlightColorLight` for custom branding
+
+Internationalization
+- Template labels (like "INVOICE", "BILL TO", "TOTAL") are automatically translated based on the `locale` setting
+- The backend injects localized labels via the i18n system
+- No need to hardcode labels in your template — the system handles this
+- See [Guides/Adding Translations](Adding-Translations) for details on adding new languages
 
 Blocks (conditionals/loops):
 
