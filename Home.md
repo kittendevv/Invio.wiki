@@ -6,7 +6,7 @@
 
 Self‑hosted invoicing without the bloat. Fast, transparent, and fully yours.
 
-- Live demo: https://invio-demo.codingkitten.hackclub.app (login demo/demo)
+- Live demo: https://demo.invio.dev (login demo/demo)
 - Project repo: https://github.com/kittendevv/Invio
 
 Use the sidebar to jump into Guides or the full Reference.
