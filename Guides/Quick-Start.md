@@ -86,6 +86,7 @@ BACKEND_URL=http://backend:3000
 # Security headers
 # ======================
 # Leave these defaults for production-strength headers. Override only for local debugging.
+COOKIE_SECURE=true # if login fails try setting this to false
 SECURE_HEADERS_DISABLED=false
 FRONTEND_SECURE_HEADERS_DISABLED=false
 ENABLE_HSTS=false  # shared toggle for backend and frontend HSTS headers
