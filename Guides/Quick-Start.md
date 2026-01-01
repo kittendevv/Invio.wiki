@@ -50,48 +50,84 @@ volumes:
 .env (you can copy/paste and adjust)
 
 ```dotenv
+# Copy to .env at the repo root:
+# cp .env.example .env
+
 # ======================
 # Backend configuration
 # ======================
 ADMIN_USER=admin
 ADMIN_PASS=supersecret
 JWT_SECRET=change-me-in-production
+# Lifetime (seconds) for issued JWT sessions (min 300, max 43200)
 SESSION_TTL_SECONDS=3600
+# Set to false in local dev if you need to test without Secure cookies
+COOKIE_SECURE=true
 
-# SQLite database path (inside the backend container)
+# Hardened security headers (set to true to disable during local troubleshooting)
+SECURE_HEADERS_DISABLED=false
+
+# ======================
+# Rate Limiting (Login)
+# ======================
+# Enable or disable rate limiting for login endpoint (default: true)
+RATE_LIMIT_ENABLED=true
+# Maximum failed login attempts before blocking (default: 5)
+RATE_LIMIT_MAX_ATTEMPTS=5
+# Time window in seconds for rate limiting (default: 900 = 15 minutes)
+RATE_LIMIT_WINDOW_SECONDS=900
+# Trust X-Forwarded-For header for client IP detection (set to true when behind reverse proxy)
+# Set to true if using nginx, Apache, Caddy, or running in Docker with a reverse proxy
+RATE_LIMIT_TRUST_PROXY=false
+
+# Emit Strict-Transport-Security when requests arrive via HTTPS
+ENABLE_HSTS=false
+# Override default CSP for the backend API if custom hosts are needed
+# CONTENT_SECURITY_POLICY="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; connect-src 'self'"
+
+# SQLite database path
+# - For Docker (recommended):
 DATABASE_PATH=/app/data/invio.db
+# - For local dev outside Docker, you could use:
+# DATABASE_PATH=./invio.db
 
-# Optional Demo Mode (allows writes, auto-resets from DEMO_DB_PATH)
+# Demo mode (optional): when true the app is writable but auto-resets from DEMO_DB_PATH
+# at a fixed interval. Writes are allowed between resets.
 # DEMO_MODE=false
+# Optional path to a pristine demo database snapshot used for resets
 # DEMO_DB_PATH=/app/data/invio-demo.db
+# Interval hours between resets (default 0.5h)
 # DEMO_RESET_HOURS=0.5
+# Reset once on app start (default true)
 # DEMO_RESET_ON_START=true
 
 # ======================
 # Networking / Ports
 # ======================
+# Host port mappings
 BACKEND_PORT=3000
 FRONTEND_PORT=8000
 
-# Frontend internal container port (matches app PORT)
+# Frontend internal container port (matches the app’s PORT)
 FRONTEND_PORT_INTERNAL=8000
 
 # ======================
 # Frontend -> Backend URL
 # ======================
-# Compose service name resolves on the network
+# For Docker Compose (service name resolves on the network):
 BACKEND_URL=http://backend:3000
+# For local dev outside Docker, you might use:
+# BACKEND_URL=http://localhost:3000
 
-# ======================
-# Security headers
-# ======================
-# Leave these defaults for production-strength headers. Override only for local debugging.
-COOKIE_SECURE=true # if login fails try setting this to false
-SECURE_HEADERS_DISABLED=false
+# =====================
+# Frontend security headers
+# =====================
+# Set to true to disable hardened headers (handy for local development)
 FRONTEND_SECURE_HEADERS_DISABLED=false
-ENABLE_HSTS=false  # shared toggle for backend and frontend HSTS headers
-# CONTENT_SECURITY_POLICY=...
-# FRONTEND_CONTENT_SECURITY_POLICY=...
+# Emit Strict-Transport-Security when served via HTTPS
+ENABLE_HSTS=false
+# Override CSP if you host assets elsewhere (defaults admit Tailwind/DaisyUI CDNs)
+# FRONTEND_CONTENT_SECURITY_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' http://localhost:3000 https: ws: wss:; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'none'"
 ```
 
 Notes
