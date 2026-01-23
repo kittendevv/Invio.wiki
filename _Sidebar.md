@@ -5,9 +5,6 @@
   - [Making Templates](Making-Templates)
   - [Adding Translations](Adding-Translations)
 - Reference
-  - [Features](Features)
   - [API](API)
-  - [Settings](Settings)
   - [XML Profiles](XML-Profiles)
-  - [Export & Backup](Export-and-Backup)
   - [Environment](Environment)

@@ -1,31 +1,57 @@
-Backend
-- `ADMIN_USER` / `ADMIN_PASS` — bootstrap admin credentials validated during login
-- `JWT_SECRET` — HMAC secret for issuing and verifying JWT admin sessions (required)
-- `SESSION_TTL_SECONDS` — lifetime of issued JWTs in seconds (min 300, max 43200; default 3600)
-- `DATABASE_PATH` — SQLite file path (default `./invio.db` inside container)
-- `BACKEND_PORT` or `PORT` — listen port (default 3000)
-- `BASE_URL` — optional base URL used when generating public share links
-- Security headers
-	- `SECURE_HEADERS_DISABLED` — set `true` only to disable the default hardened headers (for development)
-	- `ENABLE_HSTS` — emit `Strict-Transport-Security` when requests arrive over HTTPS
-	- `CONTENT_SECURITY_POLICY` — override the default API CSP if you expose extra hosts
-- Demo mode controls
-	- `DEMO_MODE` — set `true` to enable demo mode (writable sandbox with periodic resets)
-	- `DEMO_DB_PATH` — path to pristine demo database snapshot used for resets
-	- `DEMO_RESET_HOURS` — interval in hours between automatic resets (default 0.5)
-	- `DEMO_RESET_ON_START` — reset database on app startup (default true)
+## Backend Configuration
 
-Frontend
-- `PORT` — UI listen port (default 8000 in Compose)
-- `BACKEND_URL` — base URL for backend API (e.g. `http://backend:3000` in Compose)
-- Auth/session tuning
-	- `SESSION_TTL_SECONDS` — mirrors backend default for cookie expiry (default 3600)
-	- `COOKIE_SECURE` — set `false` for local HTTP dev; defaults to `true` (HTTPS only cookies)
-- Security headers
-	- `FRONTEND_SECURE_HEADERS_DISABLED` — disable hardened headers (development only, set `true`)
-	- `ENABLE_HSTS` — emit `Strict-Transport-Security` when the site is served via HTTPS
-	- `FRONTEND_CONTENT_SECURITY_POLICY` — override the default frontend CSP (allows Tailwind/DaisyUI/Google Fonts by default)
+- `ADMIN_USER`: The username for the admin dashboard. Default: `admin`.
+- `ADMIN_PASS`: The password for the admin dashboard. Default: `supersecret`.
+- `JWT_SECRET`: Secret key for signing JWTs.
+- `SESSION_TTL_SECONDS`: Lifetime (in seconds) for issued JWT sessions. Minimum: 300, Maximum: 43200. Default: `3600`.
+- `COOKIE_SECURE`: Set to `false` in local development if you need to test without Secure cookies. Default: `true`.
+- `SECURE_HEADERS_DISABLED`: Set to `true` to disable hardened security headers during local troubleshooting. Default: `false`.
 
-Docker Compose
-- Named volume `invio_data` stores persistent data under `/app/data` in the backend container.
-- Mount `./VERSION` into the frontend container if you override the published images and want the dashboard version card to display accurately.
+## Rate Limiting (Login)
+
+- `RATE_LIMIT_ENABLED`: Enable or disable rate limiting for the login endpoint. Default: `true`.
+- `RATE_LIMIT_MAX_ATTEMPTS`: Maximum failed login attempts before blocking. Default: `5`.
+- `RATE_LIMIT_WINDOW_SECONDS`: Time window in seconds for rate limiting. Default: `900` (15 minutes).
+- `RATE_LIMIT_TRUST_PROXY`: Trust `X-Forwarded-For` header for client IP detection. Set to `true` when behind a reverse proxy (e.g., nginx, Apache, Caddy, or Docker with a reverse proxy). Default: `false`.
+
+## Security Headers
+
+- `ENABLE_HSTS`: Emit Strict-Transport-Security when requests arrive via HTTPS. Default: `false`.
+- `CONTENT_SECURITY_POLICY`: Override the default Content Security Policy for the backend API if custom hosts are needed. Example:
+  ```
+  CONTENT_SECURITY_POLICY="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; connect-src 'self'"
+  ```
+
+## Database Configuration
+
+- `DATABASE_PATH`: Path to the SQLite database file.
+  - For Docker (recommended): `/app/data/invio.db`
+  - For local development: `./invio.db`
+
+## Demo Mode (Optional)
+
+- `DEMO_MODE`: When `true`, the app is writable but auto-resets from `DEMO_DB_PATH` at a fixed interval. Default: `false`.
+- `DEMO_DB_PATH`: Path to a pristine demo database snapshot used for resets. Example: `/app/data/invio-demo.db`.
+- `DEMO_RESET_HOURS`: Interval in hours between resets. Default: `0.5` (30 minutes).
+- `DEMO_RESET_ON_START`: Reset once on app start. Default: `true`.
+
+## Networking / Ports
+
+- `BACKEND_PORT`: Port for the backend server. Default: `3000`.
+- `FRONTEND_PORT`: Port for the frontend server. Default: `8000`.
+- `FRONTEND_PORT_INTERNAL`: Internal container port for the frontend. Default: `8000`.
+
+## Frontend → Backend URL
+
+- `BACKEND_URL`: URL for the frontend to communicate with the backend.
+  - For Docker Compose: `http://backend:3000`
+  - For local development: `http://localhost:3000`
+
+## Frontend Security Headers
+
+- `FRONTEND_SECURE_HEADERS_DISABLED`: Set to `true` to disable hardened headers during local development. Default: `false`.
+- `ENABLE_HSTS`: Emit Strict-Transport-Security when served via HTTPS. Default: `false`.
+- `FRONTEND_CONTENT_SECURITY_POLICY`: Override the default Content Security Policy for the frontend if hosting assets elsewhere. Example:
+  ```
+  FRONTEND_CONTENT_SECURITY_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' http://localhost:3000 https: ws: wss:; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'none'"
+  ```

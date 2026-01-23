@@ -2,14 +2,8 @@
 	<img src="https://raw.githubusercontent.com/kittendevv/Invio/refs/heads/main/assets/banner-default.png" alt="Invio" />
 </p>
 
-# Invio Wiki
+> Latest release as of writing [v1.12.0-beta.1](https://github.com/kittendevv/Invio/releases/tag/v1.12.0-beta.1)
 
-Self‑hosted invoicing without the bloat. Fast, transparent, and fully yours.
-
-- Live demo: https://demo.invio.dev (login demo/demo)
-- Project repo: https://github.com/kittendevv/Invio
-
-Use the sidebar to jump into Guides or the full Reference.
 
 ## Start here
 

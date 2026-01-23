@@ -1,35 +1,32 @@
-Spin up Invio fast with Docker Compose — no need to clone the repo or build anything locally.
+This guide walks you trough setting up Invio on your machine, this guide uses docker compose. You might want to check the list of other deployment guides if you are looking for other means of deploying.
 
-## Prereqs
 
-- Docker and Docker Compose
-- A terminal on Linux/macOS/WSL
 
 ## 1) Create a folder and add these two files
 
-Create an empty folder (e.g., `invio/`) on your server or workstation and add the following files.
-
-You can also use the tag `:main` if you always want the latest version, however using the `:latest` tag will ensure you are running a stable version.
+Create a folder with the compose file and a .env file.
 
 docker-compose.yml
 
 ```yaml
 name: invio
+
 services:
   backend:
     image: ghcr.io/kittendevv/invio-backend:latest
     env_file:
       - .env
     environment:
-      ADMIN_USER: ${ADMIN_USER:-admin}
-      ADMIN_PASS: ${ADMIN_PASS:-supersecret}
-      JWT_SECRET: ${JWT_SECRET:-change-me-in-prod}
+      ADMIN_USER: ${ADMIN_USER}
+      ADMIN_PASS: ${ADMIN_PASS}
+      JWT_SECRET: ${JWT_SECRET}
       DATABASE_PATH: ${DATABASE_PATH:-/app/data/invio.db}
     volumes:
       - invio_data:/app/data
     ports:
       - "${BACKEND_PORT:-3000}:3000"
     restart: unless-stopped
+
   frontend:
     image: ghcr.io/kittendevv/invio-frontend:latest
     env_file:
@@ -42,6 +39,7 @@ services:
     ports:
       - "${FRONTEND_PORT:-8000}:${FRONTEND_PORT_INTERNAL:-8000}"
     restart: unless-stopped
+
 volumes:
   invio_data:
     driver: local
@@ -91,16 +89,6 @@ DATABASE_PATH=/app/data/invio.db
 # - For local dev outside Docker, you could use:
 # DATABASE_PATH=./invio.db
 
-# Demo mode (optional): when true the app is writable but auto-resets from DEMO_DB_PATH
-# at a fixed interval. Writes are allowed between resets.
-# DEMO_MODE=false
-# Optional path to a pristine demo database snapshot used for resets
-# DEMO_DB_PATH=/app/data/invio-demo.db
-# Interval hours between resets (default 0.5h)
-# DEMO_RESET_HOURS=0.5
-# Reset once on app start (default true)
-# DEMO_RESET_ON_START=true
-
 # ======================
 # Networking / Ports
 # ======================
@@ -126,37 +114,20 @@ BACKEND_URL=http://backend:3000
 FRONTEND_SECURE_HEADERS_DISABLED=false
 # Emit Strict-Transport-Security when served via HTTPS
 ENABLE_HSTS=false
-# Override CSP if you host assets elsewhere (defaults admit Tailwind/DaisyUI CDNs)
-# FRONTEND_CONTENT_SECURITY_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' http://localhost:3000 https: ws: wss:; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'none'"
 ```
 
-Notes
-
-- The images are published, so you don’t need the source code to deploy.
-- Data persists in the named Docker volume `invio_data`.
-
 ## 2) Start Invio
+
+After completing step one you can just start the container.
 
 ```bash
 docker compose up -d
 ```
 
-Once started:
+Once started, visit `your-ip:frontend-port` and logging in with your username and password, since you already set up your account in your enviroment file you don't need to sign up.
 
-- Frontend: http://localhost:8000
-- Backend API: http://localhost:3000
-- Login with the ADMIN_USER/ADMIN_PASS you set in `.env`; the UI exchanges them for a short-lived JWT and stores it in a secure cookie.
 
-## 3) First steps in the app
-
-- Go to Settings → Company and fill in your details
-- Optionally set a logo URL or data URI in Settings → Branding
-- Create a Customer
-- Create an Invoice, add items, and save
-- Publish the invoice to generate a share link
-- Open the public link or download PDF/XML
-
-## 4) Update to the latest version
+## Updating to the latest version
 
 ```bash
 docker compose pull
@@ -166,5 +137,4 @@ docker compose up -d
 ## Troubleshooting
 
 - 401/403 at login: use the UI login form (or POST to `/api/v1/auth/login` with JSON credentials) so you receive a JWT. Also confirm ADMIN_USER/ADMIN_PASS in `.env` and that clocks are roughly in sync.
-- PDFs look basic: the system falls back to a pure-PDF renderer if browser rendering fails. Ensure the images are current (`docker compose pull`).
-- Database path: the compose file mounts a persistent volume at `/app/data`; your DB lives there across restarts.
+- Have a look at open issues, if your issue is not listed there please open an issue.

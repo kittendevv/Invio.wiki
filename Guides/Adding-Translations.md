@@ -1,6 +1,7 @@
 # Adding Translations
 
-Invio supports internationalization (i18n) with separate translation files for the frontend UI and backend invoice rendering. This guide explains how to add a new language to Invio.
+First of thanks for considering contributing a translation to Invio.
+
 
 ## Overview
 
@@ -11,11 +12,6 @@ Invio uses a two-part translation system:
 
 Both systems use JSON files with key-value pairs. The frontend supports interpolation for dynamic values.
 
-## Supported Languages
-
-Currently supported locales:
-- `en` — English (default)
-- `nl` — Dutch (Nederlands)
 
 ## Adding a New Language
 
@@ -84,34 +80,67 @@ Create a matching JSON file in `backend/src/i18n/locales/` with the same locale 
 
 ### Step 3: Register Frontend Locale
 
-Edit `frontend/i18n/mod.ts` to import and register your new locale:
+Edit `frontend/i18n/locales/_meta.ts` to add your locale metadata:
 
 ```typescript
-import enMessages from "./locales/en.json" with { type: "json" };
-import nlMessages from "./locales/nl.json" with { type: "json" };
-import deMessages from "./locales/de.json" with { type: "json" }; // Add this
-
-const catalogs: Record<string, UiMessages> = {
-  en: enMessages as UiMessages,
-  nl: nlMessages as UiMessages,
-  de: deMessages as UiMessages, // Add this
+export const LOCALE_REGISTRY: Record<string, LocaleMeta> = {
+  en: {
+    file: "en",
+    labelKey: "English",
+    nativeName: "English",
+  },
+  // Add your new locale:
+  de: {
+    file: "de",
+    labelKey: "German",        // Translation key for language name
+    nativeName: "Deutsch",     // Language name in its own language
+  },
 };
 ```
 
+Then edit `frontend/i18n/mod.ts` to import your translation file:
+
+```typescript
+import enMessages from "./locales/en.json" with { type: "json" };
+import deMessages from "./locales/de.json" with { type: "json" }; // Add import
+
+// Add to messageCatalogs:
+const messageCatalogs: Record<string, UiMessages> = {
+  en: enMessages as UiMessages,
+  de: deMessages as UiMessages, // Add mapping
+};
+```
+
+**Note:** The language will automatically appear in the Settings dropdown once registered in `_meta.ts` and imported in `mod.ts`.
+
 ### Step 4: Register Backend Locale
 
-Edit `backend/src/i18n/translations.ts` to import and register your locale:
+Edit `backend/src/i18n/locales/_meta.ts` to add your locale metadata:
+
+```typescript
+export const LOCALE_REGISTRY: Record<string, LocaleMeta> = {
+  en: {
+    file: "en",
+    name: "English",
+  },
+  // Add your new locale:
+  de: {
+    file: "de",
+    name: "German",
+  },
+};
+```
+
+Then edit `backend/src/i18n/translations.ts` to import your translation file:
 
 ```typescript
 import enRaw from "./locales/en.json" with { type: "json" };
-import nlRaw from "./locales/nl.json" with { type: "json" };
-import deRaw from "./locales/de.json" with { type: "json" }; // Add this
+import deRaw from "./locales/de.json" with { type: "json" }; // Add import
 
-// In the catalogs object:
-const catalogs: Record<string, InvoiceLabels> = {
-  en: validateAndNormalize(enRaw as Record<string, unknown>, "en"),
-  nl: validateAndNormalize(nlRaw as Record<string, unknown>, "nl"),
-  de: validateAndNormalize(deRaw as Record<string, unknown>, "de"), // Add this
+// Add to rawCatalogs:
+const rawCatalogs: Record<string, unknown> = {
+  en: enRaw,
+  de: deRaw, // Add mapping
 };
 ```
 
@@ -198,10 +227,11 @@ These are set in Settings → Appearance and stored separately from the locale.
 Once you've completed and tested your translation:
 
 1. Fork the Invio repository
-2. Add your translation files
-3. Update `frontend/i18n/mod.ts` and `backend/src/i18n/translations.ts`
-4. Test thoroughly
-5. Submit a Pull Request with:
+2. Add your translation JSON files to both `frontend/i18n/locales/` and `backend/src/i18n/locales/`
+3. Update the `_meta.ts` files in both locations to register your locale
+4. Update `frontend/i18n/mod.ts` and `backend/src/i18n/translations.ts` to import the JSON files
+5. Test thoroughly
+6. Submit a Pull Request with:
    - Clear title: "Add [Language] translation"
    - Description of what was translated
    - Note any locale-specific considerations

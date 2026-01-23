@@ -4,14 +4,15 @@ Profiles (built‑in):
 
 - `ubl21` — UBL 2.1 (PEPPOL BIS Billing 3.0)
 - `facturx22` — Factur‑X / ZUGFeRD 2.2 (EN 16931)
+- `fatturapa` — FatturaPA (Italian eInvoice)
 
 Admin endpoints
 - Admin: `GET /api/v1/xml-profiles`
 - Public: `GET /api/v1/public/xml-profiles`
 
 Download for a given invoice
-- Admin: `GET /api/v1/invoices/:id/xml?profile=ubl21|facturx22`
-- Public: `GET /api/v1/public/invoices/:share_token/xml?profile=ubl21|facturx22`
+- Admin: `GET /api/v1/invoices/:id/xml?profile=ubl21|facturx22|fatturapa`
+- Public: `GET /api/v1/public/invoices/:share_token/xml?profile=ubl21|facturx22|fatturapa`
 
 Headers
 - Content-Type reflects the profile’s media type
