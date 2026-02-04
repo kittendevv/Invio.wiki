@@ -62,14 +62,17 @@ Totals are computed server‑side. Per‑line taxes are supported by providing `
 - DELETE `/customers/:id` → delete
 
 ## Templates (admin)
-- GET `/templates` → list (with `isDefault`, `updatable`)
+- GET `/templates` → list (with `isDefault`, `updatable`, `templateType`)
 - GET `/templates/:id` → details
 - POST `/templates` → create
-- DELETE `/templates/:id` → delete (not built‑ins)
-- POST `/templates/install-from-manifest` → install from manifest URL
-- POST `/templates/:id/update` → update using stored manifest URL
+- DELETE `/templates/:id` → delete (not built-ins)
+- POST `/templates/install-from-manifest` → install from manifest URL (remote template)
+- POST `/templates/upload` → upload .zip file (local template) - accepts `multipart/form-data` with `file` field
+- POST `/templates/:id/update` → update using stored manifest URL (remote templates only)
 - POST `/templates/:id/preview` → returns rendered HTML using sample data
 - POST `/templates/load-from-file` → read an HTML file from disk and save as a template
+
+Template types: `builtin`, `remote`, `local`
 
 ## Export (admin)
 - GET `/export/full?includeDb=true&includeJson=true&includeAssets=true` → tar.gz including DB (if present), JSON dump, and template assets

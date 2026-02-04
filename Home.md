@@ -2,7 +2,7 @@
 	<img src="https://raw.githubusercontent.com/kittendevv/Invio/refs/heads/main/assets/banner-default.png" alt="Invio" />
 </p>
 
-> Latest release as of writing [v1.12.0-beta.1](https://github.com/kittendevv/Invio/releases/tag/v1.12.0-beta.1)
+> Latest release as of writing [v1.13.0](https://github.com/kittendevv/Invio/releases/tag/v1.12.0-beta.1)
 
 
 ## Start here
@@ -17,6 +17,6 @@ If you're new, read Quick Start next. If you're deploying, go to Deployment. If 
 
 ---
 
-Made with 💖 by [@kittendevv](https://github.com/kittendevv) and contributors — if you find this useful, please star the repo.
+Made with 💖 by [@kittendevv](https://github.com/kittendevv) and contributors, if you find this useful, please star the repo.
 
 For information this Wiki was generated with ai assistance if anything is wrong please open an issue or pull request about it, thanks!

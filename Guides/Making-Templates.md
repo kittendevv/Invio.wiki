@@ -1,15 +1,25 @@
-You can install custom HTML templates from a manifest URL, or create one locally while developing.
+You can install custom HTML templates from a manifest URL (remote templates), or upload them as a .zip file (local templates).
+
+## Template Types
+
+Invio supports three types of templates:
+
+| Type | Description | Updatable |
+|------|-------------|-----------|
+| **Built-in** | Shipped with Invio (`professional-modern`, `minimalist-clean`) | No |
+| **Remote** | Installed from a manifest URL | Yes (from source URL) |
+| **Local** | Uploaded as a .zip file | No (re-upload to update) |
 
 ## Concepts
 
-- A Template is an HTML file rendered with a simple Mustache‑like engine.
+- A Template is an HTML file rendered with a simple Mustache-like engine.
 - Data comes from the invoice and from Business Settings.
-- Built‑in IDs: `professional-modern`, `minimalist-clean`.
+- Built-in IDs: `professional-modern`, `minimalist-clean`.
 - Installed templates are stored in the DB (HTML) and optional assets under `/app/data/templates/<id>/<version>/...`.
 
-## Install from a manifest
+## Install from a manifest (Remote Templates)
 
-Use Settings → Templates → “Install from manifest”, or call the API:
+Use Settings → Templates → "Remote Template" → "Install from manifest", or call the API:
 
 ```bash
 curl -u $ADMIN_USER:$ADMIN_PASS \
@@ -34,12 +44,54 @@ html:
 #   homepage: https://example.com/clean-lines/
 ```
 
+Remote templates can be updated by clicking the "Update" button, which re-fetches from the original manifest URL.
+
+## Upload a .zip file (Local Templates)
+
+Use Settings → Templates → "Local Template" → upload a `.zip` file, or call the API:
+
+```bash
+curl -u $ADMIN_USER:$ADMIN_PASS \
+  -X POST "$BACKEND_URL/api/v1/templates/upload" \
+  -F "file=@my-template.zip"
+```
+
+### Zip Structure
+
+Your `.zip` file must contain:
+
+```
+my-template.zip
+├── manifest.yaml (or manifest.json)
+└── index.html (or path specified in manifest)
+```
+
+### Local Manifest Schema
+
+```yaml
+id: my-custom-template
+name: My Custom Template
+version: "1.0.0"
+html:
+  path: index.html
+```
+
+Note: Local templates do not have an `html.url` field since the HTML is included in the zip.
+
+### Creating a Local Template
+
+1. Create your template HTML file
+2. Create a `manifest.yaml` with your template metadata
+3. Zip both files together (files should be at the root of the zip)
+4. Upload via Settings → Templates → "Local Template"
+
 Security guardrails: Templates cannot include iframes/objects/embeds or inline `on*` handlers.
 
 ## Update or delete
 
-- Update installed template if its manifest URL is stored: `POST /api/v1/templates/:id/update`
-- Delete installed template: `DELETE /api/v1/templates/:id` (built‑ins are protected)
+- **Remote templates**: Update via `POST /api/v1/templates/:id/update` (re-fetches from manifest URL)
+- **Local templates**: Re-upload a new .zip file with the same `id` to replace
+- Delete any installed template: `DELETE /api/v1/templates/:id` (built-ins are protected)
 
 ## Template context
 
