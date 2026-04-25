@@ -1,6 +1,7 @@
 - [Home](Home)
 - Guides
   - [Quick Start](Quick-Start)
+  - [Development](Development)
   - [Deployment](Deployment)
   - [Making Templates](Making-Templates)
   - [Adding Translations](Adding-Translations)
