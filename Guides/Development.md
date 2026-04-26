@@ -66,6 +66,7 @@ Visit `http://localhost:5173` (if you set a different port this might be differe
 
 <details>
 <summary><b>docker-compose-dev.yml</b></summary>
+
 ## Prerequisites:
 
 **Required**
