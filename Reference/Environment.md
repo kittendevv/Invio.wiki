@@ -47,18 +47,9 @@
   - For Docker Compose: `http://backend:3000`
   - For local development: `http://localhost:3000`
 
-## PDF Rendering (chrome-headless-shell)
+## PDF Rendering
 
-- `CHROME_HEADLESS_SHELL_PATH`: Path to the `chrome-headless-shell` binary used for HTML → PDF conversion. Recommended for best performance. Falls back to auto-detection of Chrome/Chromium if not set.
-- `PUPPETEER_EXECUTABLE_PATH`: Legacy alias — also accepted as a fallback Chrome/Chromium path.
-- `INVIO_CHROME_NO_SANDBOX`: Set to `1` to add `--no-sandbox` flags (automatically enabled inside Linux containers). Default: not set.
-- `GHOSTSCRIPT_BIN`: Path to the Ghostscript binary for PDF/A-3 conversion. Default: auto-detected (`gs`, `gswin64c`, `gswin32c`).
-
-> **Tip**: For local development, download `chrome-headless-shell` via:
-> ```
-> npx @puppeteer/browsers install chrome-headless-shell@stable
-> ```
-> Then set `CHROME_HEADLESS_SHELL_PATH` to the resulting binary.
+- `WEASYPRINT_BIN`: Path to the `weasyprint` binary. Only needed if the path is not standard, as normal paths are checked automatically.
 
 ## Frontend Security Headers
 

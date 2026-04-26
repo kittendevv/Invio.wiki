@@ -61,6 +61,31 @@ Totals are computed server‑side. Per‑line taxes are supported by providing `
 - PUT `/customers/:id` → update
 - DELETE `/customers/:id` → delete
 
+## Products (admin)
+- GET `/products` → list (query `?includeInactive=true` to include soft-deleted)
+- GET `/products/:id` → details
+- POST `/products` → create
+- PUT `/products/:id` → update
+- DELETE `/products/:id` → soft delete
+- GET `/products/:id/usage` → check if product is used in any invoices
+- POST `/products/:id/reactivate` → restore a soft-deleted product
+
+## Product Categories (admin)
+- GET `/product-categories` → list
+- GET `/product-categories/:id` → details
+- POST `/product-categories` → create
+- PUT `/product-categories/:id` → update
+- DELETE `/product-categories/:id` → delete
+- GET `/product-categories/:id/usage` → check if category is used by any products
+
+## Product Units (admin)
+- GET `/product-units` → list
+- GET `/product-units/:id` → details
+- POST `/product-units` → create
+- PUT `/product-units/:id` → update
+- DELETE `/product-units/:id` → delete
+- GET `/product-units/:id/usage` → check if unit is used by any products
+
 ## Templates (admin)
 - GET `/templates` → list (with `isDefault`, `updatable`, `templateType`)
 - GET `/templates/:id` → details
