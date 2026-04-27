@@ -1,10 +1,49 @@
-## Images and services
+This page outlines how you can set up a reverse proxy, deploy the backend and frontend separated and how you can set up demo mode should you wish to do so.
 
-The repo includes a docker-compose file that runs two services:
+### Running backend and frontend separately
 
-- Backend: `ghcr.io/kittendevv/invio-backend:main`
-- Frontend: `ghcr.io/kittendevv/invio-frontend:main`
+In version 2.0.0 deployment was simplified by building the backend and frontend into a single image. This makes deployment easier. If for some reason you want to deploy them as separate images you can continue using the old `docker-compose.yml` file, separate images of new versions for the backend and frontend are still being built.
+<details>
+<summary><b>docker-compose.yml separate backend + frontend</b></summary>
 
+```yaml
+name: invio
+
+services:
+  backend:
+    image: ghcr.io/kittendevv/invio-backend:latest
+    env_file:
+      - .env
+    environment:
+      ADMIN_USER: ${ADMIN_USER}
+      ADMIN_PASS: ${ADMIN_PASS}
+      JWT_SECRET: ${JWT_SECRET}
+      DATABASE_PATH: ${DATABASE_PATH:-/app/data/invio.db}
+    volumes:
+      - invio_data:/app/data
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/kittendevv/invio-frontend:latest
+    env_file:
+      - .env
+    environment:
+      PORT: ${FRONTEND_PORT_INTERNAL:-8000}
+      BACKEND_URL: ${BACKEND_URL:-http://backend:3000}
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8000}:${FRONTEND_PORT_INTERNAL:-8000}"
+    restart: unless-stopped
+
+volumes:
+  invio_data:
+    driver: local
+```
+
+</details>
 
 ### Reverse Proxy Configuration
 
