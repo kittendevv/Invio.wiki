@@ -18,5 +18,3 @@ If you're new, read Quick Start next. If you're deploying, go to Deployment. If 
 ---
 
 Made with 💖 by [@kittendevv](https://github.com/kittendevv) and contributors, if you find this useful, please star the repo.
-
-For information this Wiki was made with AI assistance if anything is wrong please open an issue or pull request about it, thanks!
